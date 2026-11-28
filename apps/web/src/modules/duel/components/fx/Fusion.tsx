@@ -2,7 +2,7 @@ import { m } from 'framer-motion';
 import { CardMini } from '../../../cards';
 
 /** Instante (ms, desde o início) do clarão em que as peças viram a fusão: o som acompanha. */
-export const FUSION_FLASH_MS = 1900;
+export const FUSION_FLASH_MS = 3000;
 
 const CARD = { w: 92, h: 134 };
 
@@ -71,7 +71,8 @@ export function Fusion({
         pieces.map((id, i) => {
           const [bx, by] = BODY[i] ?? [0, 0];
           const [ex, ey] = ENTRY[i] ?? [0, 4];
-          const land = 0.12 + i * 0.045;
+          // Cada peça chega em ~1 s, uma depois da outra; a última encaixa ~0.4 s antes do clarão.
+          const land = 0.1 + i * 0.045;
           return (
             <m.div
               key={id}
@@ -86,7 +87,7 @@ export function Fusion({
                 scale: [1, 1, 1, 1.05, 0.3],
                 filter: ['brightness(1)', 'brightness(1)', 'brightness(1)', 'brightness(1.4)', 'brightness(3)'],
               }}
-              transition={{ duration: sec, times: [0, land - 0.1, land + 0.1, flash - 0.03, flash], ease: 'easeOut' }}
+              transition={{ duration: sec, times: [0, land - 0.08, land + 0.08, flash - 0.03, flash], ease: 'easeOut' }}
             >
               <CardMini cardId={id} />
             </m.div>
