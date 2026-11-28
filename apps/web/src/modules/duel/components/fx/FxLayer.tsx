@@ -46,7 +46,7 @@ const DURATION: Record<BoardEvent['kind'], [number, number]> = {
   flip: [1500, 400],
   activate: [1500, 400],
   summon: [0, 0],
-  fusion: [4600, 1800],
+  fusion: [7200, 1800],
   dice: [2500, 1200],
   set: [0, 0],
   turn: [0, 0],

@@ -1,6 +1,6 @@
 # Sons do DEV-OH!
 
-Todos os arquivos desta pasta, menos o `intro.mp3`, são de **domínio público (CC0 1.0)**: dá para usar, modificar e redistribuir sem pedir permissão nem dar crédito. Mesmo assim, registramos a origem de cada um.
+Todos os arquivos desta pasta, menos o `intro.mp3` e o `fusion.wav`, são de **domínio público (CC0 1.0)**: dá para usar, modificar e redistribuir sem pedir permissão nem dar crédito. Mesmo assim, registramos a origem de cada um.
 
 | Arquivo | Uso no jogo | Original | Pacote (autor) |
 | --- | --- | --- | --- |
@@ -30,3 +30,5 @@ Fontes:
 Para trocar um som, substitua o arquivo mantendo o nome (ou ajuste `apps/web/src/modules/sound/services/sfx.ts`).
 
 O `intro.mp3` (abertura do duelo, "É hora do duelo!") foi enviado pelo time do DEV-OH! para o jogo; não é CC0.
+
+O `fusion.wav` (fusão dos Devs Mocorongos) junta a voz "É hora dos Devs Mocorongos!", enviada pelo time, com um instrumental original sintetizado para o jogo (Web Audio, sem samples de terceiros): build-up até o clarão em 3 s, impacto e riff em mi menor.

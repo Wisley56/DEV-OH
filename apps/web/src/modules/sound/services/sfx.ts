@@ -20,7 +20,9 @@ export type SfxName =
   | 'dice-shake'
   | 'dice-throw'
   /** Abertura do duelo ("É hora do duelo!"), gravada pelo time. */
-  | 'intro';
+  | 'intro'
+  /** Fusão dos Devs Mocorongos: instrumental original + voz do time (7.2 s, clarão em 3 s). */
+  | 'fusion';
 
 /** Volume de cada som (os jingles vêm gravados mais baixos; a espada, mais alta). */
 const VOLUME: Record<SfxName, number> = {
@@ -41,13 +43,14 @@ const VOLUME: Record<SfxName, number> = {
   'dice-shake': 0.8,
   'dice-throw': 0.9,
   intro: 0.9,
+  fusion: 0.9,
 };
 
 /** Fade no fim do som, em segundos (a abertura termina saindo devagar, sem corte seco). */
 const FADE_OUT: Partial<Record<SfxName, number>> = { intro: 1 };
 
 /** Arquivo de cada som em /public/sfx (padrão: `<nome>.ogg`). */
-const FILE: Partial<Record<SfxName, string>> = { intro: 'intro.mp3' };
+const FILE: Partial<Record<SfxName, string>> = { intro: 'intro.mp3', fusion: 'fusion.wav' };
 
 /** Som sintetizado de reserva (navegador que não decodifica .ogg): frequência inicial e final. */
 const FALLBACK: Record<SfxName, [number, number]> = {
@@ -68,6 +71,7 @@ const FALLBACK: Record<SfxName, [number, number]> = {
   'dice-shake': [700, 500],
   'dice-throw': [300, 150],
   intro: [523, 1046],
+  fusion: [330, 990],
 };
 
 class SfxPlayer {
